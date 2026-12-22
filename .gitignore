@@ -1,0 +1,11 @@
+node_modules
+dist
+shots
+shot.mjs
+m.mjs
+
+.vercel
+.env*
+
+.vercel
+.env*
