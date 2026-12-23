@@ -40,6 +40,6 @@ export class Stage {
     const az = this.az + this.mx * .05, r = Math.hypot(w.x - l.x, w.z - l.z), th = Math.atan2(w.x - l.x, w.z - l.z) + az; w.set(l.x + Math.sin(th) * r, w.y - this.my * .4, l.z + Math.cos(th) * r); const e = 1 - Math.exp(-dt * 3.2); this.pos.lerp(w, e); this.look.lerp(l, e); this.cam.position.copy(this.pos); this.cam.lookAt(this.look)
     this.shift += (this.panel - this.shift) * e; if (!narrow) this.cam.setViewOffset(innerWidth, innerHeight, this.shift * innerWidth, 0, innerWidth, innerHeight); else this.cam.setViewOffset(innerWidth, innerHeight, 0, (this.room ? .27 : this.focus ? .19 : -.12) * innerHeight, innerWidth, innerHeight)
     this.R.render(this.scene, this.cam)
-    if (!this.room) { const v = new THREE.Vector3(), o = {} as Record<Place, [number, number]>; for (const [id, s] of Object.entries(SPOTS) as [Place, typeof SPOTS['news']][]) { v.set(s.x, s.top, s.z).project(this.cam); const x = (v.x * .5 + .5) * innerWidth; o[id] = [narrow && !this.focus ? clamp(x, 48, innerWidth - 48) : x, (.5 - v.y * .5) * innerHeight] } this.pins(o) }
+    if (!this.room) { const v = new THREE.Vector3(), o = {} as Record<Place, [number, number]>; for (const [id, s] of Object.entries(SPOTS) as [Place, typeof SPOTS['news']][]) { v.set(s.x, s.top, s.z).project(this.cam); const x = (v.x * .5 + .5) * innerWidth; o[id] = [narrow && !this.focus ? clamp(x, 48, innerWidth - 48) : x, (.5 - v.y * .5) * innerHeight] } if (narrow && !this.focus) o.hospital[0] = Math.max(48, Math.min(o.hospital[0], o.studio[0] - 128)); this.pins(o) }
   }
 }
