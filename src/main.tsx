@@ -12,6 +12,10 @@ const HOW: Record<string, string> = { triage: 'Tap the four people in order, mos
 const Stars = ({ n, big }: { n: number; big?: boolean }) => <span className={'stars' + (big ? ' bigs' : '')} role="img" aria-label={`${n} of 3 stars`}>{[0, 1, 2].map(k => <svg key={k} viewBox="0 0 24 24" className={k < n ? 'on' : ''} aria-hidden><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z" strokeLinejoin="round" /></svg>)}</span>
 const total = (l?: Log) => (l ?? []).reduce((a, x) => a + (x.stars ?? 0), 0)
 
+// without WebGL the scene cannot start and the page would stay empty
+const has3d = () => { try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false } }
+const No3d = () => <main className="nogl"><img src="/share.jpg" alt="Preview of Dayjob" /><h1>Dayjob needs 3D to run</h1><p>The city and every shift are a live 3D scene. Your browser has 3D graphics (WebGL) turned off. Turn on hardware acceleration in its settings, or open this page in another browser.</p></main>
+
 function App() {
   const cv = useRef<HTMLCanvasElement>(null), st = useRef<Stage | null>(null), pins = useRef<Record<string, HTMLElement | null>>({})
   const [sel, setSel] = useState<Place | null>(null), [mode, setMode] = useState<'city' | 'shift' | 'report' | 'compare'>('city'), [i, setI] = useState(0), [note, setNote] = useState<string | null>(null), [log, setLog] = useState<Log>([]), [diary, setDiary] = useState<Diary>(load), [fade, setFade] = useState(false), [ready, setReady] = useState(false), sheet = useRef<HTMLDivElement>(null), [shot, setShot] = useState<HTMLCanvasElement | null>(null)
@@ -52,4 +56,4 @@ function Compare({ diary, close, start }: { diary: Diary; close: () => void; sta
     <div className="cols">{SHIFTS.map(s => { const l = diary[s.id]; return <article key={s.id} style={{ '--c': s.color } as React.CSSProperties}><h3>{s.job}</h3>{l ? <><p className="v">{verdict(l)}</p><ul>{s.tasks.map((t, i) => <li key={t.title}><span>{t.trait.key}</span><i className={'f' + l[i].feel}><u /><u /><u /></i></li>)}</ul><p className="m"><b>{s.pay}</b> median a year, US</p></> : <><p className="v">Not tried yet</p><button className="btn" onClick={() => start(s)}>Work this shift</button></>}</article> })}</div><p className="src">This is a taste, not a test. It cannot tell you what to be. It can tell you what to try next.</p></main>
 }
 // signs are drawn on canvas, so the font has to be there first
-Promise.race([document.fonts.load('800 60px "Bricolage Grotesque Variable"', 'EMERGENCY'), new Promise(r => setTimeout(r, 1500))]).finally(() => createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>))
+Promise.race([document.fonts.load('800 60px "Bricolage Grotesque Variable"', 'EMERGENCY'), new Promise(r => setTimeout(r, 1500))]).finally(() => createRoot(document.getElementById('root')!).render(<StrictMode>{has3d() ? <App /> : <No3d />}</StrictMode>))

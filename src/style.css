@@ -38,3 +38,5 @@ blockquote{position:relative;background:var(--ink);color:#fff;border-radius:22px
 /* short windows: the title must never run into the logo or the city labels */
 @media(min-width:861px) and (max-height:780px){.intro{bottom:clamp(16px,4vh,30px)}.intro h1{font-size:clamp(36px,min(5vw,9.4vh),74px)}.intro p{font-size:16px;margin-top:12px}.steps{margin-top:12px;gap:5px;font-size:16px}.steps b{width:24px;height:24px;font-size:14px}.intro .go{margin-top:14px;min-height:54px}.intro .fact{font-size:14px}}
 @media(max-width:860px) and (max-height:760px){.intro{top:64px}.intro h1{font-size:min(12vw,44px);max-width:none}.intro p:not(.fact){display:none}.intro .fact{bottom:88px}}
+
+.nogl{min-height:100%;display:grid;place-content:center;justify-items:start;gap:16px;width:min(560px,100%);margin:auto;padding:32px 20px;color:#fff}.nogl img{width:100%;height:auto;border-radius:24px}.nogl h1{font-size:clamp(34px,6vw,52px)}.nogl p{font-size:18px}
