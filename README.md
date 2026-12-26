@@ -40,4 +40,4 @@ npm run dev
 
 Pay and job outlook come from the US Bureau of Labor Statistics. This is a concept project and has not been tested with students yet.
 
-Designed and built by [Juan José Holguín](https://holguin.vercel.app).
+Designed and built by [Juan José Holguín](https://holguin.vercel.app). Made with the help of AI tools.
